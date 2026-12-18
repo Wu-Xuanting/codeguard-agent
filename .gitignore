@@ -1,0 +1,28 @@
+# Maven / Java
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secrets & local env (NEVER commit API keys or tokens)
+.env
+.env.local
+application-local.yml
+application-local.properties
+
+# Local runtime / sandbox temp workspaces
+.codeguard-tmp/
+sandbox-work/
+eval-outputs/
