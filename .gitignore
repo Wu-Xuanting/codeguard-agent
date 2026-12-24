@@ -26,3 +26,9 @@ application-local.properties
 .codeguard-tmp/
 sandbox-work/
 eval-outputs/
+
+# Private agent rules, study skills & personal interview prep docs (local only)
+.agents/
+AGENTS.md
+STATUS.md
+docs/
