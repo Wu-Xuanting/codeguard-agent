@@ -17,6 +17,7 @@ class DiffFilterTest {
         CodeguardProperties props = new CodeguardProperties(
                 null,
                 null,
+                null,
                 new CodeguardProperties.DiffProperties(
                         20,
                         List.of("package-lock.json", "yarn.lock"),

@@ -7,10 +7,25 @@ import java.util.List;
 
 @ConfigurationProperties(prefix = "codeguard")
 public record CodeguardProperties(
+        ReviewProperties review,
         WebhookProperties webhook,
         GithubProperties github,
         DiffProperties diff
 ) {
+    public record ReviewProperties(
+            String engine,
+            String publisher
+    ) {
+        public ReviewProperties {
+            if (engine == null || engine.isBlank()) {
+                engine = "single-pass";
+            }
+            if (publisher == null || publisher.isBlank()) {
+                publisher = "dry-run";
+            }
+        }
+    }
+
     public record WebhookProperties(String secret) {
     }
 

@@ -4,8 +4,29 @@ server:
 spring:
   application:
     name: codeguard-agent
+  ai:
+    model:
+      chat: openai
+      embedding: none
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none
+    openai:
+      api-key: ${DEEPSEEK_API_KEY:dummy-key-for-tests}
+      base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+      chat:
+        options:
+          model: ${DEEPSEEK_MODEL:deepseek-chat}
+          temperature: 0.1
+          response-format:
+            type: JSON_OBJECT
 
 codeguard:
+  review:
+    engine: ${CODEGUARD_ENGINE:single-pass}
+    publisher: ${CODEGUARD_PUBLISHER:dry-run}
   webhook:
     secret: ${GITHUB_WEBHOOK_SECRET:codeguard-local-dev-secret}
   github:

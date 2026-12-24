@@ -15,6 +15,7 @@ class WebhookSignatureVerifierTest {
     @BeforeEach
     void setUp() {
         CodeguardProperties props = new CodeguardProperties(
+                null,
                 new CodeguardProperties.WebhookProperties("test-secret-123"),
                 null,
                 null
@@ -43,6 +44,7 @@ class WebhookSignatureVerifierTest {
     @Test
     void verify_shouldFailWhenSignedWithDifferentSecret() {
         CodeguardProperties otherProps = new CodeguardProperties(
+                null,
                 new CodeguardProperties.WebhookProperties("wrong-secret"),
                 null,
                 null
