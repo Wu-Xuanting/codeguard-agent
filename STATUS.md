@@ -1,21 +1,20 @@
 # STATUS.md — CodeGuard-Agent
 
-> 更新于 2026-12-18｜覆写维护，严格 ≤ 40 行
+> 更新于 2026-12-24｜覆写维护，严格 ≤ 40 行
 
 ## 当前阶段
-- **阶段**：Day 3 收口完成，进入 **Day 4（Layer 1 单轮 LLM Review）详细设计**。
-- **Day 3 已完成**：
-  - Maven 工程（Java 21 + Spring Boot `3.5.16`，Spring AI BOM `1.1.8` 占位），`mvn test` 全绿（10 用例）。
-  - `WebhookSignatureVerifier`（HMAC-SHA256 + 常量时间比对）与 `GithubWebhookController`（401 / 200 忽略 / 202 接收）。
-  - `GithubDiffClient` + `DiffFilter`（锁文件/二进制/超长 Patch 过滤与截断）+ `LoggingReviewTaskDispatcher`。
-  - `scripts/replay-webhook.ps1` 真实签名回放已验真：命中 `spring-projects/spring-petclinic#2766`，202 Accepted，打印 3 个清洗后文件（+44/-8）。
-  - 口头抽考未通过 → 已改为由我讲清考点（不卡进度）。
+- **阶段**：**Day 5（按需读码 Tool 集）已完成并验真**，待推送首个 GitHub 里程碑提交 & 进入 **Day 6（Skill 渐进披露 + 超长工具输出压缩）**。
+- **已完成**：
+  - Layer 1（Day 3 – Day 4）：Maven 工程、HMAC-SHA256 常量时间验签、GitHub Diff 拉取与过滤、DeepSeek 单轮基线引擎（`spring.ai.model.embedding=none`）、Dry-Run/GitHub 回写策略。
+  - Day 5：`WorkspacePathGuard` 路径穿越电子围栏、`RepoWorkspace` / `LocalRepoWorkspace`、`GitWorkspaceManager` 浅克隆与自动清理、`ReadonlyCodeTools`（`listFiles`/`searchCode`/`readFileLines` 三工具）；`mvn test` 23/23 全绿。
+- **尚未开始**：关联 GitHub 远程仓库并首推；Day 6（Skill 渐进披露 + 超长输出压缩）→ Day 7-8（多阶段工作流与熔断）。
 
-## 已确认基础约定
-- **核心技术栈**：Java 21 + Spring Boot 3 + Spring AI（正式版）+ MySQL + Redis + Kafka + Docker。
-- **默认大模型**：DeepSeek（`deepseek-chat`，OpenAI 兼容接口，环境变量 `DEEPSEEK_API_KEY`）。
-- **构建节奏**：4 层洋葱逐层交付（MVP → Context/Skill/Workflow → Harness/沙箱/Checkpoint → Kafka/Redisson/限流/评测）；Layer 1 不提前引入中间件。
+## 已确认协作与技术约定
+- **第一 OKR**：用户真正学懂并能扛住面试追问；本项目 `AGENTS.md` 已固定讲解顺序为“**先讲清加了什么零件与完整流程 → 再讲为什么这么设计与翻车坑 → 面试答法**”。
 
-## 下一步（新窗口第一轮动作）
-1. 输出 **Day 4 详细设计**（Spring AI 接 DeepSeek、`ReviewFinding` Schema、单轮 Baseline Review、PR Comment 回写 + Dry-Run 模式），等用户确认后再写代码。
-2. 确认 `pom.xml` 加入 `spring-ai-starter-model-openai` 时关闭 embedding 自动装配（DeepSeek 无 embedding 端点）。
+## 环境现状
+- `JDK 21.0.11` / `Maven 3.8.8` / `Git` 就绪；尚未配置 `git remote`（待用户在 GitHub 新建空仓库提供 URL 后推送）。
+
+## 下一步
+1. 用户提供 GitHub 空仓库地址后，按阶段打干净的 Commit 推送上云；
+2. 推进 Day 6 详细设计与实现（Skill 渐进披露加载器 + 超长日志摘要压缩器）。

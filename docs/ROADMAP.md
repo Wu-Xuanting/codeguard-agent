@@ -12,7 +12,7 @@
   - **交付**：Maven 工程（Java 21 + Spring Boot 3 + Spring AI）、`WebhookSignatureVerifier`（HMAC-SHA256 常量时间比对）、`GithubWebhookController`、`GithubDiffClient`（拉公开 PR `/pulls/{n}/files` 并过滤锁文件/二进制）、本地 PowerShell 签名回放脚本。
   - **严禁提前做**：不引入 MySQL/Redis/Kafka Java 依赖、不写 LLM 调用、不写 Docker 沙箱。
   - **验收**：运行回放脚本命中真实 GitHub 开源 PR，控制台打印清洗后的结构化 Diff；单测覆盖验签成功/失败/篡改场景。
-- [ ] **Day 4｜Spring AI 接入 DeepSeek + 单轮基线 Review & 回写接口**
+- [x] **Day 4｜Spring AI 接入 DeepSeek + 单轮基线 Review & 回写接口**
   - **交付**：接入 DeepSeek（`deepseek-chat`）、定义结构化 `ReviewFinding` Schema、完成单轮 Baseline Review 服务与 GitHub PR Comment 回写客户端（支持 Dry-Run 本地打印模式防污染开源仓库）。
   - **验收**：对 1 个真实开源 Bug PR 跑通端到端 Review，输出合法 JSON 结果并留存 Baseline 耗时与 Token 统计。
 
@@ -21,7 +21,7 @@
 ## 第二圈：Layer 2 — Context 工程、Skill 渐进披露与多阶段工作流（Day 5 – Day 8）
 > **圈层目标**：从“傻瓜单轮 Prompt”升级为**真正懂代码库上下文、懂团队规范、能自我核验纠错的 Agent 引擎**。
 
-- [ ] **Day 5｜按需读码 Tool 集（Diff + 仓库文件树 + 按行切片 + 关键词搜索）**
+- [x] **Day 5｜按需读码 Tool 集（Diff + 仓库文件树 + 按行切片 + 关键词搜索）**
   - **交付**：封装受控只读代码工具（GitHub API 或本地浅克隆工作区模式——设计阶段拍板），强制路径合法性校验与单次行数上限。
   - **验收**：Agent 能针对一个跨文件调用的 PR，自主调用工具按行拉取被调用函数定义后再给出结论。
 - [ ] **Day 6｜Skill 渐进披露加载器 + 超长工具输出压缩**
